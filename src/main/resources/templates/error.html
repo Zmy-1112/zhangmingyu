@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>系统错误</title>
+    <style>
+        body { background:#f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; }
+        .error-box { background: white; padding: 40px; border-radius: 24px; text-align: center; }
+        h1 { color: #dc2626; }
+    </style>
+</head>
+<body>
+<div class="error-box">
+    <h1>⚠️ 系统发生错误</h1>
+    <p th:text="${errMsg}">未知错误</p>
+    <a href="/">返回首页</a>
+</div>
+</body>
+</html>

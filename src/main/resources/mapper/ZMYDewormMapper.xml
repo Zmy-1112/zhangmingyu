@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.zhangmingyu.mapper.ZMYDewormMapper">
+    <resultMap id="BaseResultMap" type="com.example.zhangmingyu.entity.ZMYDeworm">
+        <id column="id" property="id"/>
+        <result column="pet_id" property="petId"/>
+        <result column="drug_name" property="drugName"/>
+        <result column="deworm_date" property="dewormDate"/>
+        <result column="next_due_date" property="nextDueDate"/>
+        <result column="dosage" property="dosage"/>
+        <result column="method" property="method"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insertDeworm" parameterType="com.example.zhangmingyu.entity.ZMYDeworm" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO zmy_deworm (pet_id, drug_name, deworm_date, next_due_date, dosage, method)
+        VALUES (#{petId}, #{drugName}, #{dewormDate}, #{nextDueDate}, #{dosage}, #{method})
+    </insert>
+
+    <delete id="deleteDeworm">
+        DELETE FROM zmy_deworm WHERE id = #{id}
+    </delete>
+
+    <update id="updateDeworm" parameterType="com.example.zhangmingyu.entity.ZMYDeworm">
+        UPDATE zmy_deworm
+        SET drug_name = #{drugName}, deworm_date = #{dewormDate}, next_due_date = #{nextDueDate},
+            dosage = #{dosage}, method = #{method}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectDewormById" resultMap="BaseResultMap">
+        SELECT * FROM zmy_deworm WHERE id = #{id}
+    </select>
+
+    <select id="listDewormByPetId" resultMap="BaseResultMap">
+        SELECT * FROM zmy_deworm WHERE pet_id = #{petId} ORDER BY deworm_date DESC
+    </select>
+</mapper>

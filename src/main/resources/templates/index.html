@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>宠物健康管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .container { max-width: 1200px; margin-top: 20px; }
+        .card { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .reminder { background: #fff3cd; border-left: 5px solid #ffc107; padding: 10px; margin-bottom: 20px; border-radius: 4px; }
+        .reminder ul { margin: 0; padding-left: 20px; }
+        .table th { background: #e9ecef; }
+        .btn-sm { margin-right: 5px; }
+        .action-btns form { display: inline-block; }
+        .user-info { display: flex; align-items: center; gap: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ====== 顶部：系统标题 + 用户信息 ====== -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>🐾 宠物健康管理系统</h1>
+        <div class="user-info">
+            <span th:text="${session.loginUser.username}" style="font-weight: bold;"></span>
+            <span class="badge" th:classappend="${session.loginUser.role == 'admin'} ? 'bg-danger' : 'bg-secondary'">
+                <span th:text="${session.loginUser.role == 'admin'} ? '管理员' : '普通用户'"></span>
+            </span>
+            <a href="/logout" class="btn btn-sm btn-outline-danger">退出</a>
+        </div>
+    </div>
+
+    <!-- 预警横幅 -->
+    <div th:if="${not #lists.isEmpty(reminders)}" class="reminder">
+        <strong>⚠️ 提醒：</strong>
+        <ul>
+            <li th:each="r : ${reminders}" th:text="${r.petName} + ' - ' + ${r.type} + ' 于 ' + ${#dates.format(r.dueDate, 'yyyy-MM-dd')} + ' 到期：' + ${r.detail}"></li>
+        </ul>
+    </div>
+
+    <!-- 导航与搜索 -->
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <a href="/toAddPet" class="btn btn-primary">➕ 添加宠物</a>
+        </div>
+        <div class="col-md-8">
+            <form method="get" action="/" class="row g-2">
+                <div class="col-3"><input type="text" name="id" class="form-control form-control-sm" placeholder="ID" th:value="${searchId}"/></div>
+                <div class="col-3"><input type="text" name="name" class="form-control form-control-sm" placeholder="名称" th:value="${searchName}"/></div>
+                <div class="col-3"><input type="text" name="owner" class="form-control form-control-sm" placeholder="主人" th:value="${searchOwner}"/></div>
+                <div class="col-3">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">搜索</button>
+                    <a href="/" class="btn btn-sm btn-outline-secondary">重置</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 宠物列表 -->
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-hover table-striped">
+                <thead>
+                <tr>
+                    <th>ID</th><th>名称</th><th>品种</th><th>年龄</th><th>性别</th><th>主人</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="pet : ${pageInfo.list}">
+                    <td th:text="${pet.id}"></td>
+                    <td th:text="${pet.name}"></td>
+                    <td th:text="${pet.variety}"></td>
+                    <td th:text="${pet.age}"></td>
+                    <td th:text="${pet.gender}"></td>
+                    <td th:text="${pet.owner}"></td>
+                    <td>
+                        <a th:href="@{/toEdit(id=${pet.id})}" class="btn btn-sm btn-outline-secondary">编辑</a>
+                        <a th:href="@{/healthList/{pid}(pid=${pet.id})}" class="btn btn-sm btn-outline-info">健康</a>
+                        <a th:href="@{/vaccine/list/{pid}(pid=${pet.id})}" class="btn btn-sm btn-outline-success">疫苗</a>
+                        <a th:href="@{/deworm/list/{pid}(pid=${pet.id})}" class="btn btn-sm btn-outline-warning">驱虫</a>
+                        <a th:href="@{/medical/list/{pid}(pid=${pet.id})}" class="btn btn-sm btn-outline-danger">病历</a>
+                        <form method="post" th:action="@{/deletePet}" style="display:inline;">
+                            <input type="hidden" name="id" th:value="${pet.id}"/>
+                            <button type="submit" class="btn btn-sm btn-outline-dark" onclick="return confirm('确认删除？')">删除</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <!-- 分页 -->
+            <nav th:if="${pageInfo.pages > 1}">
+                <ul class="pagination">
+                    <li class="page-item" th:classappend="${!pageInfo.hasPreviousPage} ? 'disabled' : ''">
+                        <a class="page-link" th:href="@{/(pageNum=${pageInfo.prePage}, pageSize=${pageInfo.pageSize}, id=${searchId}, name=${searchName}, owner=${searchOwner})}" th:if="${pageInfo.hasPreviousPage}">上一页</a>
+                        <span class="page-link" th:unless="${pageInfo.hasPreviousPage}">上一页</span>
+                    </li>
+                    <li class="page-item disabled"><span class="page-link">第 <span th:text="${pageInfo.pageNum}"></span> / <span th:text="${pageInfo.pages}"></span> 页</span></li>
+                    <li class="page-item" th:classappend="${!pageInfo.hasNextPage} ? 'disabled' : ''">
+                        <a class="page-link" th:href="@{/(pageNum=${pageInfo.nextPage}, pageSize=${pageInfo.pageSize}, id=${searchId}, name=${searchName}, owner=${searchOwner})}" th:if="${pageInfo.hasNextPage}">下一页</a>
+                        <span class="page-link" th:unless="${pageInfo.hasNextPage}">下一页</span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

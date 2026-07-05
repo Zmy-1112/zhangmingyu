@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>宠物健康记录</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; background: #f0f2f5; padding: 30px 20px; display: flex; justify-content: center; }
+        .wrapper { max-width: 1000px; width: 100%; background: white; border-radius: 28px; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1); padding: 25px 30px 35px; }
+        h3 { font-size: 28px; font-weight: 600; color: #0f172a; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+        .action-bar { display: flex; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+        .btn { background: #3b82f6; color: white; padding: 8px 20px; border-radius: 40px; text-decoration: none; font-weight: 500; transition: 0.2s; display: inline-block; font-size: 14px; }
+        .btn-outline { background: #e2e8f0; color: #1e293b; }
+        .btn-outline:hover { background: #cbd5e1; }
+        .btn:hover { transform: translateY(-1px); background: #2563eb; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+        th { background: #f8fafc; color: #1e293b; font-weight: 600; padding: 14px 12px; font-size: 14px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #f1f5f9; color: #334155; }
+        tr:hover td { background: #fafcff; }
+        .empty-msg { background: #f8fafc; border-radius: 32px; padding: 40px 20px; text-align: center; color: #475569; margin-top: 20px; font-size: 15px; }
+        hr { margin: 18px 0; border: 0; height: 1px; background: #e2e8f0; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <h3>🐕 宠物健康记录</h3>
+    <div class="action-bar">
+        <a class="btn" th:href="@{/toHealthAdd/{petId}(petId=${petId})}">+ 新增记录</a>
+        <a class="btn btn-outline" href="/">🏠 返回首页</a>
+    </div>
+    <div th:if="${healthList != null and !#lists.isEmpty(healthList)}">
+        <table>
+            <thead>
+            <tr><th>记录编号</th><th>体重 (kg)</th><th>备注</th><th>登记时间</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="h : ${healthList}">
+                <td th:text="${h.id}">...</td>
+                <td th:text="${h.weight}">...</td>
+                <td th:text="${h.description}">...</td>
+                <td th:text="${h.recordTime}">...</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:if="${healthList == null or #lists.isEmpty(healthList)}" class="empty-msg">
+        📭 暂无健康记录，点击「新增记录」添加第一条~
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>编辑驱虫</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .container { max-width: 600px; margin-top: 40px; }
+        .card { box-shadow: 0 2px 10px rgba(0,0,0,0.08); border: none; }
+        .card-header { background: #0d6efd; color: white; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="card-header"><h4 class="mb-0">✏️ 编辑驱虫</h4></div>
+        <div class="card-body">
+            <form method="post" th:action="@{/deworm/edit}">
+                <input type="hidden" name="id" th:value="${deworm.id}"/>
+                <input type="hidden" name="petId" th:value="${deworm.petId}"/>
+
+                <div class="mb-3">
+                    <label class="form-label">药品名称</label>
+                    <input type="text" name="drugName" class="form-control" th:value="${deworm.drugName}" required/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">驱虫日期</label>
+                    <input type="date" name="dewormDate" class="form-control"
+                           th:value="${#dates.format(deworm.dewormDate, 'yyyy-MM-dd')}" required/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">下次驱虫日期</label>
+                    <input type="date" name="nextDueDate" class="form-control"
+                           th:value="${#dates.format(deworm.nextDueDate, 'yyyy-MM-dd')}" required/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">用量</label>
+                    <input type="text" name="dosage" class="form-control" th:value="${deworm.dosage}"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">给药方式</label>
+                    <input type="text" name="method" class="form-control" th:value="${deworm.method}"/>
+                </div>
+
+                <button type="submit" class="btn btn-primary">更新</button>
+                <a th:href="@{/deworm/list/{pid}(pid=${deworm.petId})}" class="btn btn-secondary">返回列表</a>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

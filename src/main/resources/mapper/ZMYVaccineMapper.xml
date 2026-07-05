@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.zhangmingyu.mapper.ZMYVaccineMapper">
+    <resultMap id="BaseResultMap" type="com.example.zhangmingyu.entity.ZMYVaccine">
+        <id column="id" property="id"/>
+        <result column="pet_id" property="petId"/>
+        <result column="vaccine_type" property="vaccineType"/>
+        <result column="vaccine_name" property="vaccineName"/>
+        <result column="vaccination_date" property="vaccinationDate"/>
+        <result column="next_due_date" property="nextDueDate"/>
+        <result column="manufacturer" property="manufacturer"/>
+        <result column="batch_no" property="batchNo"/>
+        <result column="reminder_days" property="reminderDays"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insertVaccine" parameterType="com.example.zhangmingyu.entity.ZMYVaccine" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO zmy_vaccine (pet_id, vaccine_type, vaccine_name, vaccination_date, next_due_date,
+                                 manufacturer, batch_no, reminder_days)
+        VALUES (#{petId}, #{vaccineType}, #{vaccineName}, #{vaccinationDate}, #{nextDueDate},
+                #{manufacturer}, #{batchNo}, #{reminderDays})
+    </insert>
+
+    <delete id="deleteVaccine">
+        DELETE FROM zmy_vaccine WHERE id = #{id}
+    </delete>
+
+    <update id="updateVaccine" parameterType="com.example.zhangmingyu.entity.ZMYVaccine">
+        UPDATE zmy_vaccine
+        SET vaccine_type = #{vaccineType}, vaccine_name = #{vaccineName},
+            vaccination_date = #{vaccinationDate}, next_due_date = #{nextDueDate},
+            manufacturer = #{manufacturer}, batch_no = #{batchNo}, reminder_days = #{reminderDays}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectVaccineById" resultMap="BaseResultMap">
+        SELECT * FROM zmy_vaccine WHERE id = #{id}
+    </select>
+
+    <select id="listVaccineByPetId" resultMap="BaseResultMap">
+        SELECT * FROM zmy_vaccine WHERE pet_id = #{petId} ORDER BY vaccination_date DESC
+    </select>
+</mapper>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.zhangmingyu.mapper.ZMYPetMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.zhangmingyu.entity.ZMYPet">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="variety" property="variety"/>
+        <result column="age" property="age"/>
+        <result column="gender" property="gender"/>
+        <result column="owner" property="owner"/>
+        <result column="user_id" property="userId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insertPet" parameterType="com.example.zhangmingyu.entity.ZMYPet" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO zmy_pet (name, variety, age, gender, owner, user_id)
+        VALUES (#{name}, #{variety}, #{age}, #{gender}, #{owner}, #{userId})
+    </insert>
+
+    <delete id="deletePet" parameterType="int">
+        DELETE FROM zmy_pet WHERE id = #{id}
+    </delete>
+
+    <update id="updatePet" parameterType="com.example.zhangmingyu.entity.ZMYPet">
+        UPDATE zmy_pet
+        SET name = #{name}, variety = #{variety}, age = #{age},
+        gender = #{gender}, owner = #{owner}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectPetById" parameterType="int" resultMap="BaseResultMap">
+        SELECT * FROM zmy_pet WHERE id = #{id}
+    </select>
+
+    <!-- 普通用户查询（支持搜索） -->
+    <select id="selectPetList" resultMap="BaseResultMap">
+        SELECT * FROM zmy_pet
+        WHERE user_id = #{userId}
+        <if test="id != null">
+            AND id = #{id}
+        </if>
+        <if test="name != null and name != ''">
+            AND name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="owner != null and owner != ''">
+            AND owner LIKE CONCAT('%', #{owner}, '%')
+        </if>
+        ORDER BY id DESC
+    </select>
+
+    <!-- 管理员查询所有宠物（支持搜索） -->
+    <select id="selectAllPetList" resultMap="BaseResultMap">
+        SELECT * FROM zmy_pet
+        WHERE 1=1
+        <if test="id != null">
+            AND id = #{id}
+        </if>
+        <if test="name != null and name != ''">
+            AND name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="owner != null and owner != ''">
+            AND owner LIKE CONCAT('%', #{owner}, '%')
+        </if>
+        ORDER BY id DESC
+    </select>
+
+</mapper>

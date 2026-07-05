@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑宠物</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Segoe UI',Roboto,sans-serif; background:#f0f2f5; display:flex; justify-content:center; align-items:center; min-height:100vh; padding:20px; }
+        .container { background:white; max-width:500px; width:100%; padding:30px 35px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.05); }
+        h3 { font-size:26px; font-weight:600; color:#1e293b; margin-bottom:25px; text-align:center; }
+        .form-group { margin-bottom:18px; display:flex; flex-direction:column; }
+        label { font-weight:500; margin-bottom:6px; color:#334155; font-size:14px; }
+        input { padding:10px 14px; font-size:15px; border:1px solid #cbd5e1; border-radius:12px; outline:none; }
+        input:focus { border-color:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,0.2); }
+        .btn-group { display:flex; gap:12px; margin-top:10px; }
+        button, .btn-link { background:#3b82f6; color:white; border:none; padding:10px 0; font-size:16px; font-weight:500; border-radius:40px; cursor:pointer; flex:1; }
+        button:hover { background:#2563eb; }
+        .btn-secondary { background:#e2e8f0; color:#1e293b; }
+        .btn-secondary:hover { background:#cbd5e1; }
+        a { text-decoration:none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h3>✏️ 编辑宠物信息</h3>
+    <form action="/editPet" method="post">
+        <input type="hidden" name="id" th:value="${pet.id}">
+        <div class="form-group"><label>宠物名称</label><input type="text" name="name" th:value="${pet.name}"></div>
+        <div class="form-group"><label>品种</label><input type="text" name="variety" th:value="${pet.variety}"></div>
+        <div class="form-group"><label>年龄</label><input type="number" name="age" th:value="${pet.age}"></div>
+        <div class="form-group"><label>性别</label><input type="text" name="gender" th:value="${pet.gender}"></div>
+        <div class="form-group"><label>主人姓名</label><input type="text" name="owner" th:value="${pet.owner}"></div>
+        <div class="btn-group"><button type="submit">💾 保存修改</button><a href="/"><button type="button" class="btn-secondary">↩️ 返回</button></a></div>
+    </form>
+</div>
+</body>
+</html>
